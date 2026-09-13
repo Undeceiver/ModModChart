@@ -480,50 +480,74 @@ export function animateTrack(duration: number, animation: TrackAnimationDefiniti
 }
 
 // Use the keyframes with absolute times, it gets translated to proportions
-export function animatePositionTrack(position: remapper.ComplexPointsVec3): TrackAnimationDefinition
-{
+export function animatePositionTrack(position: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
+{    
     return function(duration, event)
     {        
-        event.animation.offsetPosition = util.beatsToTrackAnimationPVec3(duration)(position)        
+        if(absoluteTimes)
+        {
+            position = util.beatsToTrackAnimationPVec3(duration)(position)
+        }
+        event.animation.offsetPosition = position
     }
 }
 
-export function animateScaleTrack(scale: remapper.ComplexPointsVec3): TrackAnimationDefinition
+export function animateScaleTrack(scale: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
 {
     return function(duration, event)
     {
-        event.animation.scale = util.beatsToTrackAnimationPVec3(duration)(scale)
+        if(absoluteTimes)
+        {
+            scale = util.beatsToTrackAnimationPVec3(duration)(scale)
+        }
+        event.animation.scale = scale
     }
 }
 
-export function animateRotationTrack(worldRotation: remapper.ComplexPointsVec3): TrackAnimationDefinition
+export function animateRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
 {
     return function(duration, event)
     {        
-        event.animation.rotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+        if(absoluteTimes)
+        {
+            worldRotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+        }
+        event.animation.rotation = worldRotation
     }
 }
 
-export function animateWorldRotationTrack(worldRotation: remapper.ComplexPointsVec3): TrackAnimationDefinition
+export function animateWorldRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
 {
     return function(duration, event)
     {        
-        event.animation.offsetRotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+        if(absoluteTimes)
+        {
+            worldRotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+        }
+        event.animation.offsetRotation = worldRotation
     }
 }
 
-export function animateDissolveTrack(dissolve: remapper.ComplexPointsLinear): TrackAnimationDefinition
+export function animateDissolveTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false): TrackAnimationDefinition
 {
     return function(duration, event)
     {
-        event.animation.dissolve = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+        if(absoluteTimes)
+        {
+            dissolve = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+        }
+        event.animation.dissolve = dissolve
     }
 }
 
-export function animateDissolveArrowTrack(dissolve: remapper.ComplexPointsLinear): TrackAnimationDefinition
+export function animateDissolveArrowTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false): TrackAnimationDefinition
 {
     return function(duration, event)
     {
-        event.animation.dissolveArrow = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+        if(absoluteTimes)
+        {
+            dissolve = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+        }
+        event.animation.dissolveArrow = dissolve
     }
 }
