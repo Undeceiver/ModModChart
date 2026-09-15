@@ -379,12 +379,12 @@ export function noSpawn<T extends remapper.ColorNote>(): Effect<T>
     const dissolveArrowAnimation: Effect<remapper.ColorNote> = effects.animateDissolveArrow(dissolveArrow)
 
     const disableSpawnEffect: Effect<remapper.ColorNote> = effects.disableSpawnEffect()
-    const disableNoteLook: Effect<remapper.ColorNote> = effects.disableNoteLook()
+    //const disableNoteLook: Effect<remapper.ColorNote> = effects.disableNoteLook()
     const disableNoteGravity: Effect<remapper.ColorNote> = effects.disableNoteGravity()
 
     const disableFlip: Effect<remapper.ColorNote> = effects.disableFlip()
 
-    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation,disableSpawnEffect,disableNoteLook,disableNoteGravity,disableFlip])
+    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation,disableSpawnEffect,disableNoteGravity,disableFlip])
 }
 
 // Must have initialized position before.
@@ -483,9 +483,9 @@ export function popObject<T extends remapper.ColorNote | remapper.Bomb>(): Effec
 
     const disableGravity: Effect<T> = effects.disableNoteGravity()
     const disableSpawnEffect: Effect<T> = effects.disableSpawnEffect()
-    const disableNoteLook: Effect<T> = effects.disableNoteLook()
+    //const disableNoteLook: Effect<T> = effects.disableNoteLook()
 
-    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation,disableGravity,disableSpawnEffect,disableNoteLook])
+    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation,disableGravity,disableSpawnEffect])
 }
 
 // Must have initialized position and scale

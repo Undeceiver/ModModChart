@@ -33,6 +33,11 @@ export function orFilter<T>(filters: Filter<T>[])
     }    
 }
 
+export function notFilter<T>(filter: Filter<T>)
+{
+    return ((t:T) => !filter(t))
+}
+
 /*
 * Ways to filter objects
 */

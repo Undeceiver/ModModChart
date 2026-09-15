@@ -198,6 +198,11 @@ export function addBeat<T extends BSObject>(beat: number): Effect<T>
     return addValueEffect("beat",beat)
 }
 
+export function setFake<T extends BSObject>(fake: boolean = true): Effect<T>
+{
+    return setValueEffect("fake",fake)
+}
+
 export function setCutDirection<T extends remapper.ColorNote | remapper.Chain>(cutDirection: remapper.NoteCut): Effect<T>
 {
     return function(t: T)
