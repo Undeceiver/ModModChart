@@ -4,6 +4,7 @@ import * as util from "./util.ts"
 import { mapEffect } from "./functions.ts";
 import { getCustomDataField } from "./functions.ts";
 import * as ps from "./parameters.ts"
+import { effectOnFakeV3 } from "./creation.ts";
 
 export function noEffect<T>(): Effect<T>
 {
@@ -455,6 +456,18 @@ export function trackAnimationEffect<T extends BSBasicObject>(map: remapper.V3Di
 {
     return function(t:T)
     {
+        addTrack(track)(t)
+
+        animation(map)(t.beat+timeVariation)(track)
+    }
+}
+
+export function trackAnimationToObjectEffect<T extends BSBasicObject>(map: remapper.V3Difficulty, animation: TrackAnimationV3, timeVariation = 0): Effect<T>
+{
+    return function(t:T)
+    {
+        const track = util.randomTrackName()
+        
         addTrack(track)(t)
 
         animation(map)(t.beat+timeVariation)(track)
