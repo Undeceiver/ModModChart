@@ -20,16 +20,16 @@ export function fromNEToVanillaY(y: number)
     return y
 }
 
-export function beatsToTrackAnimationP(duration: number): ((beats: number) => number)
+export function beatsToTrackAnimationP(duration: number, startBeat = 0): ((beats: number) => number)
 {
     return function(beats: number)
     {
-        return beats/duration
+        return (beats-startBeat)/duration
     }
 }
 
 // Commenting out for now, may reuse later or just delete
-export function beatsToTrackAnimationPLinear(duration: number): ((keyframes: remapper.ComplexPointsLinear) => remapper.ComplexPointsLinear)
+export function beatsToTrackAnimationPLinear(duration: number, startBeat = 0): ((keyframes: remapper.ComplexPointsLinear) => remapper.ComplexPointsLinear)
 {
     return function(keyframes: remapper.ComplexPointsLinear)
     {      
@@ -42,12 +42,12 @@ export function beatsToTrackAnimationPLinear(duration: number): ((keyframes: rem
             const keyframes2 = remapper.complexifyPoints(keyframes)
             return keyframes2.map(keyframe =>
                 keyframe.map((x: number | any, i) =>
-                    (i == 1 && typeof x === "number") ? beatsToTrackAnimationP(duration)(x) : x)) as remapper.ComplexPointsLinear
+                    (i == 1 && typeof x === "number") ? beatsToTrackAnimationP(duration,startBeat)(x) : x)) as remapper.ComplexPointsLinear
         }        
     }
 }
 
-export function beatsToTrackAnimationPVec3(duration: number): ((keyframes: remapper.ComplexPointsVec3) => remapper.ComplexPointsVec3)
+export function beatsToTrackAnimationPVec3(duration: number, startBeat = 0): ((keyframes: remapper.ComplexPointsVec3) => remapper.ComplexPointsVec3)
 {
     return function(keyframes: remapper.ComplexPointsVec3)
     {      
@@ -60,7 +60,7 @@ export function beatsToTrackAnimationPVec3(duration: number): ((keyframes: remap
             const keyframes2 = remapper.complexifyPoints(keyframes)
             return keyframes2.map(keyframe =>
                 keyframe.map((x: number | any, i) =>
-                    (i == 3 && typeof x === "number") ? beatsToTrackAnimationP(duration)(x) : x)) as remapper.ComplexPointsVec3        
+                    (i == 3 && typeof x === "number") ? beatsToTrackAnimationP(duration,startBeat)(x) : x)) as remapper.ComplexPointsVec3        
         }        
     }
 }

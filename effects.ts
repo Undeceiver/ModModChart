@@ -388,7 +388,7 @@ export function animatePosition<T extends BSBasicObject>(position: remapper.Comp
 {
     return function(obj: BSBasicObject)
     {
-        obj.animation.position = position
+        obj.animation.offsetPosition = position
     }
 }
 
@@ -498,73 +498,73 @@ export function animateTrack(duration: number, animation: TrackAnimationDefiniti
 }
 
 // Use the keyframes with absolute times, it gets translated to proportions
-export function animatePositionTrack(position: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animatePositionTrack(position: remapper.ComplexPointsVec3, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {    
     return function(duration, event)
     {        
         if(absoluteTimes)
         {
-            position = util.beatsToTrackAnimationPVec3(duration)(position)
+            position = util.beatsToTrackAnimationPVec3(duration,startBeat)(position)
         }
         event.animation.offsetPosition = position
     }
 }
 
-export function animateScaleTrack(scale: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animateScaleTrack(scale: remapper.ComplexPointsVec3, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {
     return function(duration, event)
     {
         if(absoluteTimes)
         {
-            scale = util.beatsToTrackAnimationPVec3(duration)(scale)
+            scale = util.beatsToTrackAnimationPVec3(duration,startBeat)(scale)
         }
         event.animation.scale = scale
     }
 }
 
-export function animateRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animateRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {
     return function(duration, event)
     {        
         if(absoluteTimes)
         {
-            worldRotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+            worldRotation = util.beatsToTrackAnimationPVec3(duration,startBeat)(worldRotation)
         }
         event.animation.rotation = worldRotation
     }
 }
 
-export function animateWorldRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animateWorldRotationTrack(worldRotation: remapper.ComplexPointsVec3, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {
     return function(duration, event)
     {        
         if(absoluteTimes)
         {
-            worldRotation = util.beatsToTrackAnimationPVec3(duration)(worldRotation)
+            worldRotation = util.beatsToTrackAnimationPVec3(duration,startBeat)(worldRotation)
         }
         event.animation.offsetRotation = worldRotation
     }
 }
 
-export function animateDissolveTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animateDissolveTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {
     return function(duration, event)
     {
         if(absoluteTimes)
         {
-            dissolve = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+            dissolve = util.beatsToTrackAnimationPLinear(duration,startBeat)(dissolve)
         }
         event.animation.dissolve = dissolve
     }
 }
 
-export function animateDissolveArrowTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false): TrackAnimationDefinition
+export function animateDissolveArrowTrack(dissolve: remapper.ComplexPointsLinear, absoluteTimes: boolean = false, startBeat = 0): TrackAnimationDefinition
 {
     return function(duration, event)
     {
         if(absoluteTimes)
         {
-            dissolve = util.beatsToTrackAnimationPLinear(duration)(dissolve)
+            dissolve = util.beatsToTrackAnimationPLinear(duration,startBeat)(dissolve)
         }
         event.animation.dissolveArrow = dissolve
     }
