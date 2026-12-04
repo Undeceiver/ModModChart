@@ -1,4 +1,4 @@
-import { NoteFilter, BombFilter, WallFilter, Filter, Effect, CreatorV3, CustomDataField, BSBasicObject, NumberGroupEffect, NoteEffect, SelectorV3, NoteSelectorV3, BombSelectorV3, WallSelectorV3, Identifier } from "./types.ts";
+import { NoteFilter, BombFilter, WallFilter, Filter, Effect, CreatorV3, CustomDataField, BSBasicObject, NumberGroupEffect, NoteEffect, SelectorV3, NoteSelectorV3, BombSelectorV3, WallSelectorV3, Identifier, ChainSelectorV3, ChainFilter } from "./types.ts";
 import * as remapper from "https://deno.land/x/remapper@4.2.3/src/mod.ts";
 
 // These wrappers hardly do anything, so arguably they're unnecessary. Don't use them if you prefer to use ReMapper directly for this.
@@ -26,10 +26,21 @@ export function selectAllWallsV3(): WallSelectorV3
     }
 }
 
-/*export function selectAllChains(): remapper.Chain[]
+export function selectAllChainsV3(): ChainSelectorV3
 {
-    return remapper.activeDiffGet().chains
-}*/
+    return function(map: remapper.V3Difficulty): remapper.Chain[]
+    {
+        return map.chains
+    }
+}
+
+export function selectAllNotesAndChainsV3(): SelectorV3<remapper.ColorNote | remapper.Chain>
+{
+    return function(map: remapper.V3Difficulty): (remapper.ColorNote | remapper.Chain)[]
+    {
+        return [...map.colorNotes,...map.chains]
+    }
+}
 
 
 
@@ -50,6 +61,16 @@ export function filterSelectorV3<T>(selector: SelectorV3<T>, filter: Filter<T>):
 export function selectNotesV3(filter: NoteFilter): NoteSelectorV3
 {
     return filterSelectorV3(selectAllNotesV3(),filter)
+}
+
+export function selectChainsV3(filter: ChainFilter): ChainSelectorV3
+{
+    return filterSelectorV3(selectAllChainsV3(),filter)
+}
+
+export function selectNotesAndChainsV3(filter: Filter<remapper.ColorNote | remapper.Chain>): SelectorV3<remapper.ColorNote | remapper.Chain>
+{
+    return filterSelectorV3(selectAllNotesAndChainsV3(),filter)
 }
 
 export function selectBombsV3(filter: BombFilter): BombSelectorV3

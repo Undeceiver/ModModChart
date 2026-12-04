@@ -276,11 +276,11 @@ export function patternsFromNotes(notes: remapper.ColorNote[]): remapper.ColorNo
     return result
 }
 
-export function beatsToZDistance(noteJumpMovementSpeed: number): (beats:number) => number
+export function beatsToZDistance(noteJumpMovementSpeed: number, bpm: number): (beats:number) => number
 {
     return function(beats: number)
     {
-        return noteJumpMovementSpeed*beats
+        return noteJumpMovementSpeed*beats*60/bpm
     }
 }
 

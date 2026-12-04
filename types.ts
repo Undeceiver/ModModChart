@@ -19,12 +19,14 @@ export type Filter<T> = ((t: T) => boolean)
 export type NoteFilter = Filter<remapper.ColorNote>
 export type BombFilter = Filter<remapper.Bomb>
 export type WallFilter = Filter<remapper.Wall>
+export type ChainFilter = Filter<remapper.Chain>
 
 export type SelectorV3<T> = ((map: remapper.V3Difficulty) => T[])
 
 export type NoteSelectorV3 = SelectorV3<remapper.ColorNote>
 export type BombSelectorV3 = SelectorV3<remapper.Bomb>
 export type WallSelectorV3 = SelectorV3<remapper.Wall>
+export type ChainSelectorV3 = SelectorV3<remapper.Chain>
 
 /*
 * Effect types
