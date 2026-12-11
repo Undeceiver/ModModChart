@@ -320,7 +320,7 @@ export function addAngle(angle: number): Effect<remapper.ColorNote>
     return addValueEffect("angleOffset",Math.round(angle))
 }
 
-export function setScale<T extends remapper.Wall>(scale: remapper.Vec3): Effect<T>
+export function setScale<T extends BSObject>(scale: remapper.Vec3): Effect<T>
 {
     return setValueEffect("scale",scale)
 }
