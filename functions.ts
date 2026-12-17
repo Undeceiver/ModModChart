@@ -42,6 +42,14 @@ export function selectAllNotesAndChainsV3(): SelectorV3<remapper.ColorNote | rem
     }
 }
 
+export function selectAllBasicObjectsV3(): SelectorV3<BSBasicObject>
+{
+    return function(map: remapper.V3Difficulty): BSBasicObject[]
+    {
+        return [...map.colorNotes,...map.walls,...map.bombs]
+    }
+}
+
 
 
 // In addition, you're encouraged to use the "between" functions of ReMapper as a starting point for a note array.
@@ -56,6 +64,11 @@ export function filterSelectorV3<T>(selector: SelectorV3<T>, filter: Filter<T>):
     {
         return selector(map).filter(filter)
     }
+}
+
+export function selectBasicObjectsV3(filter: Filter<BSBasicObject>): SelectorV3<BSBasicObject>
+{
+    return filterSelectorV3(selectAllBasicObjectsV3(),filter)
 }
 
 export function selectNotesV3(filter: NoteFilter): NoteSelectorV3
@@ -78,7 +91,7 @@ export function selectBombsV3(filter: BombFilter): BombSelectorV3
     return filterSelectorV3(selectAllBombsV3(),filter)
 }
 
-export function selectWalls(filter: WallFilter): WallSelectorV3
+export function selectWallsV3(filter: WallFilter): WallSelectorV3
 {
     return filterSelectorV3(selectAllWallsV3(),filter)
 }
