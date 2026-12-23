@@ -199,6 +199,11 @@ export function addBeat<T extends BSObject>(beat: number): Effect<T>
     return addValueEffect("beat",beat)
 }
 
+export function setColor(color: remapper.NoteColor): Effect<remapper.ColorNote>
+{
+    return setValueEffect("color",color)
+}
+
 export function setFake<T extends BSObject>(fake: boolean = true): Effect<T>
 {
     return setValueEffect("fake",fake)
@@ -420,7 +425,7 @@ export function animateWorldRotation<T extends BSBasicObject>(rotation: remapper
 {
     return function(obj: BSBasicObject)
     {
-        obj.animation.rotation = rotation
+        obj.animation.offsetWorldRotation = rotation
     }
 }
 

@@ -208,6 +208,16 @@ export function dissolveIn<T extends BSBasicObject>(startTime = 0, startDissolve
     return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation])
 }
 
+export function dissolveOut<T extends BSBasicObject>(startTime = 0.5, startDissolve = 1, endTime = 0.75, endDissolve = 0): NoteEffect
+{
+    const dissolve:remapper.ComplexPointsLinear = [[startDissolve,startTime],[endDissolve,endTime]]
+
+    const dissolveAnimation = effects.animateDissolve(dissolve)
+    const dissolveArrowAnimation = effects.animateDissolveArrow(dissolve)
+
+    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation])
+}
+
 // Must initialize position before
 export function easyDodge(move = 0.25): Effect<remapper.Wall>
 {
@@ -368,9 +378,38 @@ export function invisible<T extends remapper.ColorNote | remapper.Bomb | remappe
     return effects.combineEffects([dissolve,dissolveArrow])
 }
 
+export function maybeCreate<T>(probability: ((t: T) => number), creator: CreatorV3<T>): CreatorV3<T>
+{
+    return function(t: T)
+    {
+        return function(map: remapper.V3Difficulty)
+        {
+            if(Math.random() < probability(t))
+            {
+                return creator(t)(map)
+            }
+            else
+            {
+                return []
+            }
+        }        
+    }
+}
+
+export function maybeEffect<T>(probability: ((t: T) => number), effect: Effect<T>): Effect<T>
+{
+    return function(t: T)
+    {
+        if(Math.random() < probability(t))
+        {
+            effect(t)
+        }
+    }
+}
+
 // Making notes appear without any spawn hint.
 // It appears at the JD on its HJD and then moves at the NJS. If you also want to modify that, modify it separately.
-export function noSpawn<T extends remapper.ColorNote>(): Effect<T>
+export function noSpawn<T extends remapper.ColorNote>(disableLook: boolean = false): Effect<T>
 {
     const dissolve: remapper.ComplexPointsLinear = [[0,0],[0,0.01],[1,0.0101]]
     const dissolveArrow: remapper.ComplexPointsLinear = [[0,0],[0,0.01],[1,0.0101]]
@@ -379,12 +418,20 @@ export function noSpawn<T extends remapper.ColorNote>(): Effect<T>
     const dissolveArrowAnimation: Effect<remapper.ColorNote> = effects.animateDissolveArrow(dissolveArrow)
 
     const disableSpawnEffect: Effect<remapper.ColorNote> = effects.disableSpawnEffect()
-    //const disableNoteLook: Effect<remapper.ColorNote> = effects.disableNoteLook()
+    const disableNoteLook: Effect<remapper.ColorNote> = effects.disableNoteLook()
     const disableNoteGravity: Effect<remapper.ColorNote> = effects.disableNoteGravity()
 
     const disableFlip: Effect<remapper.ColorNote> = effects.disableFlip()
 
-    return effects.combineEffects([dissolveAnimation,dissolveArrowAnimation,disableSpawnEffect,disableNoteGravity,disableFlip])
+    let efs = [dissolveAnimation,dissolveArrowAnimation,disableSpawnEffect,disableNoteGravity,disableFlip]
+
+    if(disableLook)
+    {
+        efs.push(disableNoteLook)
+    }
+    
+    return effects.combineEffects(efs)
+
 }
 
 // Must have initialized position before.
