@@ -434,6 +434,33 @@ export function noSpawn<T extends remapper.ColorNote>(disableLook: boolean = fal
 
 }
 
+// Creates an offset position track animation that sets the position to the exact values indicated in the keyframes provided by compensating for the natural movement of the note.
+// The last keyframe should be t < 0.5, and this adds a final keyframe at t = 0.5 that sets the offsets to 0, basically easing into a normal movement when the objects get close to the player.
+// Note this only accounts for z movement, not for floating!
+export function offsetFixedPositionAnimation(position: remapper.ComplexPointsVec3, bpm: number, defaultNjs: number, finalEase: remapper.EASE = "easeLinear"): Effect<BSBasicObject>
+{
+    return effects.parameterizeEffect(function(t: BSBasicObject)
+    {        
+        const zFunction = util.beatsToZDistance(t.noteJumpMovementSpeed ?? defaultNjs,bpm)
+        const hjd = t.halfJumpDuration
+
+        const result: remapper.ComplexPointsVec3 = position.map(function(keyframe)
+        {
+            const newKeyframe = structuredClone(keyframe)
+
+            const keyframeBeat = newKeyframe[3]
+            
+            newKeyframe[2] = newKeyframe[2] - zFunction(hjd*(1-keyframeBeat/0.5))
+
+            return newKeyframe
+        })        
+
+        result.push([0,0,0,0.5,finalEase])
+
+        return effects.animatePosition(result)
+    })    
+}
+
 // Must have initialized position before.
 // widths are additive values. Left hand to the left, right hand to the right.
 export function openOrClose(startTime: number, endTime: number, startWidth = 0, endWidth = 1): Effect<remapper.ColorNote>

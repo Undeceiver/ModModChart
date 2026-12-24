@@ -280,7 +280,7 @@ export function beatsToZDistance(noteJumpMovementSpeed: number, bpm: number): (b
 {
     return function(beats: number)
     {
-        return noteJumpMovementSpeed*beats*60/bpm
+        return noteJumpMovementSpeed*beats*60/(bpm*0.6)
     }
 }
 
